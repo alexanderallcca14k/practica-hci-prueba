@@ -1,0 +1,572 @@
+/* ==========================================================
+   PALETA 60-30-10 Y VARIABLES GLOBALES (Consistencia)
+   ========================================================== */
+:root {
+  /* 60% Dominante: Blanco hueso */
+  --bg-dominant: #F8F6F0;
+  --surface-card: #FFFFFF;
+
+  /* 30% Secundario: Azul marino */
+  --navy-secondary: #1B2A4A;
+  --navy-light: #2C406B;
+  --navy-soft: #E9EEF5;
+
+  /* 10% Acento: Naranja ámbar */
+  --amber-accent: #F59E0B;
+  --amber-hover: #D97706;
+  --amber-soft: #FEF3C7;
+
+  /* Textos y bordes (Alto contraste - Diseño Inclusivo) */
+  --text-main: #1E293B;
+  --text-muted: #475569;
+  --border-color: #CBD5E1;
+  --success: #15803D;
+
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(27, 42, 74, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dominant);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: font-size 0.2s ease;
+}
+
+/* Clase activada por el botón A+ (Diseño Inclusivo) */
+body.texto-grande {
+  font-size: 1.25rem;
+}
+
+/* Accesibilidad para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ==========================================================
+   BARRA DE NAVEGACIÓN (30% Azul Marino - Navegación enfocada)
+   ========================================================== */
+.navbar {
+  background-color: var(--navy-secondary);
+  color: #FFFFFF;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--amber-accent);
+}
+
+.segment-nav {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #E2E8F0;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background-color: var(--navy-light);
+  color: #FFFFFF;
+}
+
+.nav-btn.active {
+  background-color: var(--amber-accent);
+  color: var(--navy-secondary);
+  border-color: var(--amber-accent);
+}
+
+/* ==========================================================
+   CONTENEDOR Y BARRA DE ESTADO (Visibilidad del estado)
+   ========================================================== */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.simple-container {
+  max-width: 860px;
+}
+
+.status-bar {
+  background-color: var(--navy-soft);
+  color: var(--navy-secondary);
+  border-left: 5px solid var(--navy-secondary);
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================
+   HERO Y BUSCADOR (Prevención de errores)
+   ========================================================== */
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  color: var(--navy-secondary);
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.search-box {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 240px;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--surface-card);
+}
+
+.search-box input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--navy-secondary);
+}
+
+.helper-text {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================
+   BOTONES Y CHIPS (10% Naranja Ámbar + 30% Azul Marino)
+   ========================================================== */
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-accent {
+  background-color: var(--amber-accent);
+  color: var(--navy-secondary);
+  border: none;
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+}
+
+.btn-accent:hover {
+  background-color: var(--amber-hover);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: var(--surface-card);
+  color: var(--navy-secondary);
+  border: 2px solid var(--navy-secondary);
+  padding: 0.7rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--navy-secondary);
+  color: #FFFFFF;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+/* Clasificación múltiple (Chips) */
+.filters {
+  margin-bottom: 1.75rem;
+}
+
+.filters h2,
+.jobs-list h2,
+.sectors-results h2,
+.simple-categories h2 {
+  color: var(--navy-secondary);
+  font-size: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  background-color: var(--surface-card);
+  color: var(--navy-secondary);
+  border: 1.5px solid var(--navy-secondary);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.chip.active,
+.chip:hover {
+  background-color: var(--navy-secondary);
+  color: #FFFFFF;
+}
+
+/* ==========================================================
+   LAYOUTS Y TARJETAS (Jerarquía visual)
+   ========================================================== */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-header h3 {
+  color: var(--navy-secondary);
+  font-size: 1.15rem;
+}
+
+.company {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  background-color: var(--navy-soft);
+  color: var(--navy-secondary);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.highlight {
+  background-color: var(--amber-soft);
+  color: #92400E;
+}
+
+/* Revelación progresiva (<details>) */
+.progressive-box {
+  background-color: var(--bg-dominant);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border-color);
+}
+
+.progressive-box summary {
+  font-weight: 600;
+  color: var(--navy-secondary);
+  cursor: pointer;
+}
+
+.progressive-box ul {
+  margin-top: 0.6rem;
+  padding-left: 1.25rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* ==========================================================
+   PANELES DE IA E INTERFACES EMERGENTES
+   ========================================================== */
+.ai-panel {
+  background-color: var(--navy-secondary);
+  color: #FFFFFF;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--amber-accent);
+}
+
+.wide-ai {
+  margin-bottom: 2rem;
+}
+
+.ai-tag {
+  display: inline-block;
+  background-color: var(--amber-accent);
+  color: var(--navy-secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.ai-panel h2,
+.ai-panel h1 {
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+}
+
+.ai-panel p {
+  color: #E2E8F0;
+}
+
+/* Barra de progreso (Ruta de competencias) */
+.progress-wrapper {
+  margin: 1rem 0;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.progress-bar {
+  background-color: rgba(255, 255, 255, 0.2);
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background-color: var(--amber-accent);
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.ai-steps ol {
+  list-style: none;
+  margin: 0.75rem 0 1rem;
+}
+
+.ai-steps li {
+  padding: 0.45rem 0;
+  font-size: 0.92rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ai-steps li.done {
+  color: #86EFAC;
+}
+
+.ai-steps li.pending {
+  color: var(--amber-soft);
+}
+
+.ai-feedback {
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  color: var(--amber-soft);
+  min-height: 1.4rem;
+}
+
+/* Explorador de sectores (Segmento 2) */
+.selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: #E2E8F0;
+  font-weight: 600;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  background-color: var(--bg-dominant);
+  color: var(--navy-secondary);
+}
+
+.align-end {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* ==========================================================
+   SEGMENTO 3: MODO GUIADO / VOZ (Simplicidad e Inclusión)
+   ========================================================== */
+.accessibility-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.voice-panel {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.large-text {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: var(--amber-accent);
+  color: var(--navy-secondary);
+  border: 4px solid #FFFFFF;
+  padding: 1.2rem 2.2rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.voice-btn:hover {
+  transform: scale(1.03);
+  background-color: var(--amber-hover);
+  color: #FFFFFF;
+}
+
+.voice-btn.listening {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { box-shadow: 0 0 0 18px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.large-helper {
+  color: #E2E8F0;
+  font-size: 0.98rem;
+}
+
+.voice-transcript {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.2rem;
+  text-align: left;
+  color: #FFFFFF;
+}
+
+.big-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.big-option-card {
+  background-color: var(--surface-card);
+  color: var(--navy-secondary);
+  border: 2px solid var(--navy-secondary);
+  padding: 1.25rem 1rem;
+  font-size: 1.05rem;
+  border-radius: var(--radius);
+}
+
+.big-option-card.active,
+.big-option-card:hover {
+  background-color: var(--navy-secondary);
+  color: #FFFFFF;
+}
+
+.big-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

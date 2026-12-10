@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImpulsaEmpleo | Búsqueda Fácil con Voz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="modo-simple">
+
+  <!-- HCI: Navegación enfocada y Consistencia -->
+  <header class="navbar">
+    <div class="logo">Impulsa<span>Empleo</span></div>
+    <nav aria-label="Selector de segmentos">
+      <ul class="segment-nav">
+        <li><a href="index.html" class="nav-btn">1. Estudiantes y Egresados</a></li>
+        <li><a href="profesionales.html" class="nav-btn">2. Cambio de Sector</a></li>
+        <li><a href="digital-basico.html" class="nav-btn active" aria-current="page">3. Modo Guiado (Voz)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container simple-container">
+
+    <!-- HCI: Diseño Inclusivo (Ofrece opciones y Considera la situación del usuario) -->
+    <div class="accessibility-bar">
+      <span><strong>Ayuda visual:</strong></span>
+      <button class="btn-secondary" id="btn-texto-grande">Agrandar letra (A+)</button>
+      <button class="btn-secondary" id="btn-leer-pantalla">🔊 Escuchar instrucciones</button>
+    </div>
+
+    <!-- HCI: Visibilidad del estado del sistema (Pasos claros) -->
+    <div class="status-bar">
+      <span><strong>Paso 1 de 2:</strong> Cuéntenos qué trabajo busca</span>
+      <span>Modo fácil activado</span>
+    </div>
+
+    <!-- HCI: Interfaz Emergente (Asistente de Voz) + Correspondencia con el mundo real -->
+    <section class="ai-panel voice-panel">
+      <span class="ai-tag">Simulación Interfaz Emergente · Asistente de Voz</span>
+      <h1>Busque trabajo solo hablando</h1>
+      <p class="large-text">No necesita escribir ni llenar formularios largos. Presione el botón naranja y diga qué sabe hacer.</p>
+
+      <!-- Botón grande (Ley de Fitts / Simplicidad) -->
+      <button class="voice-btn" id="btn-voz" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">🎤</span>
+        <span class="voice-text">Presione aquí y hable</span>
+      </button>
+
+      <!-- Prevención de errores: ejemplo claro de qué decir -->
+      <p class="helper-text large-helper">
+        Ejemplo: <em>"Busco trabajo de chofer o vigilancia cerca de mi casa en turno mañana"</em>
+      </p>
+
+      <!-- Transcripción simulada -->
+      <div class="voice-transcript" id="transcripcion-voz" aria-live="polite">
+        <strong>Estado del micrófono:</strong> En espera. Presione el botón para comenzar.
+      </div>
+    </section>
+
+    <!-- HCI: Clasificación múltiple simplificada (por categoría cotidiana) -->
+    <section class="simple-categories">
+      <h2>O elija un oficio tocando una opción:</h2>
+      <div class="big-options-grid">
+        <button class="big-option-card">🚗 Chofer / Repartidor</button>
+        <button class="big-option-card">🍳 Cocina / Restaurante</button>
+        <button class="big-option-card">🏪 Atención en tienda</button>
+        <button class="big-option-card">🛠️ Mantenimiento / Limpieza</button>
+      </div>
+    </section>
+
+    <!-- Resultados claros y con revelación progresiva -->
+    <section class="jobs-list">
+      <h2>Trabajos cercanos disponibles hoy</h2>
+
+      <article class="card simple-card">
+        <h3>Ayudante de Cocina - Turno Mañana</h3>
+        <p class="large-text"><strong>Lugar:</strong> Restaurante El Buen Sabor (a 15 min)</p>
+        <p class="large-text"><strong>Pago:</strong> S/ 1,300 al mes + almuerzo</p>
+
+        <!-- HCI: Revelación progresiva -->
+        <details class="progressive-box">
+          <summary>Ver cómo contactarse</summary>
+          <p>Puede llamar directamente o pedir que el asistente envíe sus datos por WhatsApp.</p>
+        </details>
+
+        <!-- HCI: Prevención de errores y Autonomía -->
+        <div class="card-actions">
+          <button class="btn-accent big-btn">Quiero postular a este trabajo</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

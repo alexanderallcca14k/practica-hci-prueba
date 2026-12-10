@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImpulsaEmpleo | Profesionales en Cambio de Sector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HCI: Navegación enfocada y Consistencia -->
+  <header class="navbar">
+    <div class="logo">Impulsa<span>Empleo</span></div>
+    <nav aria-label="Selector de segmentos">
+      <ul class="segment-nav">
+        <li><a href="index.html" class="nav-btn">1. Estudiantes y Egresados</a></li>
+        <li><a href="profesionales.html" class="nav-btn active" aria-current="page">2. Cambio de Sector</a></li>
+        <li><a href="digital-basico.html" class="nav-btn">3. Modo Guiado (Voz)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HCI: Visibilidad del estado del sistema -->
+    <div class="status-bar">
+      <span>Perfil activo: <strong>Profesional con experiencia (Cambio de sector)</strong></span>
+      <span>Sector actual: <strong>Banca y Finanzas</strong></span>
+    </div>
+
+    <section class="hero">
+      <h1>Reinventa tu carrera aprovechando tu experiencia</h1>
+      <p>Identifica qué sectores valoran tus habilidades actuales y planifica una transición segura.</p>
+    </section>
+
+    <!-- HCI: Human-AI Interaction claramente identificada -->
+    <section class="ai-panel wide-ai">
+      <span class="ai-tag">Simulación IA · Explorador de Sectores</span>
+      <h2>Explorador de Sectores con IA</h2>
+      <p>Selecciona tu experiencia previa y descubre industrias compatibles con tu trayectoria.</p>
+
+      <!-- HCI: Clasificación múltiple + Prevención de errores (selectores controlados) -->
+      <div class="selector-grid">
+        <div class="form-group">
+          <label for="sector-origen">Tu sector actual</label>
+          <select id="sector-origen">
+            <option value="banca">Banca y Finanzas</option>
+            <option value="educacion">Educación y Docencia</option>
+            <option value="retail">Ventas y Retail</option>
+            <option value="logistica">Operaciones y Logística</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="habilidad-clave">Habilidad más fuerte</label>
+          <select id="habilidad-clave">
+            <option value="gestion">Gestión de equipos y proyectos</option>
+            <option value="datos">Análisis numérico y reportes</option>
+            <option value="clientes">Negociación y trato con clientes</option>
+          </select>
+        </div>
+
+        <div class="form-group align-end">
+          <button class="btn-accent full-width" id="btn-ai-sector">Explorar sectores con IA</button>
+        </div>
+      </div>
+      <p class="ai-feedback" id="feedback-sector" aria-live="polite"></p>
+    </section>
+
+    <!-- Resultados del explorador -->
+    <section class="sectors-results">
+      <h2>Sectores recomendados para tu transición</h2>
+
+      <div class="cards-row">
+        <article class="card">
+          <div class="card-header">
+            <h3>Tecnología (Gestión de Producto)</h3>
+            <span class="badge highlight">85% afinidad</span>
+          </div>
+          <p><strong>Habilidades que ya transfieres:</strong> Análisis de negocio, comunicación con clientes, control de presupuestos.</p>
+
+          <!-- HCI: Revelación progresiva -->
+          <details class="progressive-box">
+            <summary>Ver plan de transición sugerido (3 meses)</summary>
+            <ul>
+              <li><strong>Mes 1:</strong> Metodologías ágiles (Scrum / Kanban).</li>
+              <li><strong>Mes 2:</strong> Traducir tu CV actual a logros orientados a producto.</li>
+              <li><strong>Mes 3:</strong> Postulación a roles de Product Owner / Business Analyst.</li>
+            </ul>
+          </details>
+          <button class="btn-secondary full-width">Ver 14 vacantes compatibles</button>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>E-commerce y Estrategia Comercial</h3>
+            <span class="badge highlight">78% afinidad</span>
+          </div>
+          <p><strong>Habilidades que ya transfieres:</strong> Evaluación de riesgos, fidelización y métricas de ventas.</p>
+
+          <details class="progressive-box">
+            <summary>Ver plan de transición sugerido (2 meses)</summary>
+            <ul>
+              <li><strong>Mes 1:</strong> Indicadores digitales (conversión y retención).</li>
+              <li><strong>Mes 2:</strong> Postulación a Key Account Manager o Estratega Comercial.</li>
+            </ul>
+          </details>
+          <button class="btn-secondary full-width">Ver 9 vacantes compatibles</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

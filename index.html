@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImpulsaEmpleo | Estudiantes y Recién Egresados</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HCI: Navegación enfocada y Consistencia (selector de los 3 segmentos) -->
+  <header class="navbar">
+    <div class="logo">Impulsa<span>Empleo</span></div>
+    <nav aria-label="Selector de segmentos">
+      <ul class="segment-nav">
+        <li><a href="index.html" class="nav-btn active" aria-current="page">1. Estudiantes y Egresados</a></li>
+        <li><a href="profesionales.html" class="nav-btn">2. Cambio de Sector</a></li>
+        <li><a href="digital-basico.html" class="nav-btn">3. Modo Guiado (Voz)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HCI: Visibilidad del estado del sistema -->
+    <div class="status-bar">
+      <span>Perfil activo: <strong>Estudiante / Recién Egresado</strong></span>
+      <span>Progreso de perfil: <strong>70% completado</strong></span>
+    </div>
+
+    <section class="hero">
+      <h1>Encuentra tu primera oportunidad laboral</h1>
+      <p>Filtra vacantes para prácticas o puestos junior y descubre qué habilidades te acercan al puesto.</p>
+
+      <!-- HCI: Prevención de errores (guía clara en el campo) y Autonomía -->
+      <form class="search-box" onsubmit="return false;">
+        <label for="busqueda-est" class="sr-only">Buscar puesto o carrera</label>
+        <input type="text" id="busqueda-est" placeholder="Ej: Practicante de Marketing, Desarrollador Junior...">
+        <button type="submit" class="btn-accent">Buscar vacantes</button>
+      </form>
+      <small class="helper-text">Consejo: Escribe tu carrera o el área que te interesa sin usar abreviaturas.</small>
+    </section>
+
+    <!-- HCI: Clasificación múltiple y Ofrece opciones -->
+    <section class="filters" aria-label="Filtros de búsqueda">
+      <h2>Filtrar por tus preferencias</h2>
+      <div class="filter-group">
+        <button class="chip active">Sin experiencia previa</button>
+        <button class="chip">Prácticas preprofesionales</button>
+        <button class="chip">Remoto / Híbrido</button>
+        <button class="chip">Medio tiempo</button>
+      </div>
+    </section>
+
+    <div class="grid-layout">
+      <!-- COLUMNA PRINCIPAL: Ofertas laborales -->
+      <section class="jobs-list">
+        <h2>Vacantes recomendadas</h2>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Practicante de Diseño UX/UI</h3>
+            <span class="badge">Híbrido · Lima</span>
+          </div>
+          <p class="company">Estudio Digital Andino · Publicado hace 2 días</p>
+          <p>Ideal para estudiantes de últimos ciclos. No requiere experiencia previa formal.</p>
+
+          <!-- HCI: Revelación progresiva (el usuario decide cuándo ver más detalle) -->
+          <details class="progressive-box">
+            <summary>Ver requisitos y beneficios</summary>
+            <ul>
+              <li>Conocimientos básicos en Figma y diseño centrado en el usuario.</li>
+              <li>Horario flexible compatible con clases universitarias.</li>
+              <li>Subvención económica + mentoría semanal.</li>
+            </ul>
+          </details>
+
+          <div class="card-actions">
+            <button class="btn-secondary">Guardar</button>
+            <button class="btn-accent">Postular ahora</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Asistente Junior de Datos</h3>
+            <span class="badge">Remoto · Tiempo completo</span>
+          </div>
+          <p class="company">TechNova Perú · Publicado hoy</p>
+          <p>Apoyo en organización de reportes y análisis básico para recién egresados.</p>
+
+          <details class="progressive-box">
+            <summary>Ver requisitos y beneficios</summary>
+            <ul>
+              <li>Manejo de Excel intermedio y nociones de SQL.</li>
+              <li>Capacitación pagada durante los primeros 30 días.</li>
+            </ul>
+          </details>
+
+          <div class="card-actions">
+            <button class="btn-secondary">Guardar</button>
+            <button class="btn-accent">Postular ahora</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- COLUMNA LATERAL: Human-AI Interaction claramente identificada -->
+      <aside class="ai-panel">
+        <span class="ai-tag">Simulación IA · Interfaz Emergente</span>
+        <h2>Asistente de Ruta de Competencias</h2>
+        <p>Analizamos tu perfil frente a la vacante de <strong>Practicante UX/UI</strong>:</p>
+
+        <!-- HCI: Visibilidad del estado del sistema -->
+        <div class="progress-wrapper">
+          <div class="progress-label">
+            <span>Compatibilidad actual</span>
+            <strong>70%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 70%;"></div>
+          </div>
+        </div>
+
+        <div class="ai-steps">
+          <p><strong>Tu ruta sugerida paso a paso:</strong></p>
+          <ol>
+            <li class="done">✔ Fundamentos de HTML y CSS (Completado)</li>
+            <li class="done">✔ Principios de Usabilidad (Completado)</li>
+            <li class="pending">○ Prototipado interactivo en Figma (Pendiente · 4 h)</li>
+          </ol>
+        </div>
+
+        <button class="btn-accent full-width" id="btn-ai-ruta">Actualizar ruta con IA</button>
+        <p class="ai-feedback" id="feedback-ruta" aria-live="polite"></p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
